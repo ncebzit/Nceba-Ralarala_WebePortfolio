@@ -1,0 +1,175 @@
+:root {
+    /* Professional palette */
+    --bg-gradient: linear-gradient(135deg, #f5f7fa, #e9edf2);
+    --card: #ffffff;
+    --border: #dce1e7;
+    --text: #222;
+    --muted: #6b7280;
+    --primary: #1f2937;   /* deep gray-navy for header and headings */
+    
+    /* Chart/category colors (muted, modern) */
+    --excellent: #2a9d8f; /* teal */
+    --moderate: #e9c46a;  /* muted amber */
+    --atrisk:   #e76f51;  /* terracotta */
+    
+    /* KPI accents */
+    --teal: #2a9d8f;
+    --blue: #457b9d;
+    --amber: #e9c46a;
+    --red: #e76f51;
+}
+
+/* Base */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text);
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 16px 20px;
+}
+
+.container { 
+    padding: 16px 20px; 
+}
+
+/* Filters */
+.filters { 
+    display: flex; 
+    gap: 12px; 
+    flex-wrap: wrap; 
+    margin-bottom: 12px; 
+}
+
+.filter { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px; 
+    min-width: 200px; 
+}
+
+.filter label { 
+    font-weight: 600; 
+    color: var(--muted); 
+}
+
+select, input, button {
+    padding: 8px 10px; 
+    border: 1px solid var(--border); 
+    border-radius: 8px; 
+    background: var(--card);
+}
+
+button { 
+    cursor: pointer; 
+}
+
+/* KPIs */
+.kpis { 
+    display: flex; 
+    gap: 12px; 
+    flex-wrap: wrap; 
+    margin-bottom: 16px; 
+}
+
+.kpi {
+    padding: 12px 16px; 
+    border: 1px solid var(--border); 
+    border-radius: 10px; 
+    background: var(--card);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06); 
+    min-width: 180px;
+}
+
+.kpi .label { 
+    font-size: 12px; 
+    color: var(--muted); 
+}
+
+.kpi .value { 
+    font-size: 18px; 
+    font-weight: 700; 
+    margin-top: 4px; 
+}
+
+.kpi.attendance   { border-left: 6px solid var(--blue); }
+.kpi.accountability { border-left: 6px solid #3f8abf; }
+.kpi.workready    { border-left: 6px solid var(--teal); }
+.kpi.support      { border-left: 6px solid var(--red); }
+.kpi.candidates   { border-left: 6px solid var(--amber); }
+
+/* Charts layout */
+.charts-row { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 16px; 
+    margin-bottom: 16px; 
+}
+
+.card { 
+    background: var(--card); 
+    border: 1px solid var(--border); 
+    border-radius: 12px; 
+    padding: 8px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06); 
+}
+
+.card h3 { 
+    margin: 8px; 
+    font-size: 16px; 
+    color: var(--primary); 
+}
+
+.chart { 
+    width: 100%; 
+    height: 384px; 
+}
+
+@media (max-width: 900px) { 
+    .charts-row { 
+        grid-template-columns: 1fr; 
+    } 
+}
+
+/* Data table (color-coded rows) */
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 20px; 
+    background: var(--card); 
+    border: 1px solid var(--border); 
+    border-radius: 12px; 
+    overflow: hidden; 
+}
+
+th, td { 
+    padding: 10px 12px; 
+    border-bottom: 1px solid var(--border); 
+    font-size: 13px; 
+    text-align: left; 
+}
+
+th { 
+    background: #f1f3f6; 
+    font-weight: 700; 
+    color: var(--primary); 
+}
+
+tr.at-risk   { 
+    background-color: var(--atrisk); 
+    color: white; 
+}
+
+tr.moderate  { 
+    background-color: var(--moderate); 
+    color: #1f2937; 
+}
+
+tr.excellent { 
+    background-color: var(--excellent); 
+    color: white; 
+}
